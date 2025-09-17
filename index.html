@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset='utf-8'>
+        <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+        <title>Lista Churrasco</title>
+        <meta name='viewport' content='width=device-width, initial-scale=1'>
+
+        <script>
+
+            const guests = []
+
+            function onSaveClicked(){
+
+                const name = document.getElementById("input-name").value
+                const item = document.getElementById("input-item").value
+
+                const guest = {
+                    guestName : name,
+                    guestItem : item
+                }
+
+                guests.push(guest)
+
+                createLineElement(guest);
+
+                saveOnLocalStorage();
+            }
+
+            function createLineElement(guest){
+                const guestRow = document.createElement("li");
+                guestRow.textContent = guest.guestName + " " + guest.guestItem;
+
+                const guestList = document.getElementById("list-guest");
+                guestList.appendChild(guestRow);
+            }
+
+            function saveOnLocalStorage(){
+                localStorage.setItem("guestsKey", JSON.stringify(guests))
+            }
+
+            function loadFromLocalStorage(){
+                return JSON.parse(localStorage.getItem("guestsKey"))
+            }
+
+            function loadGuests(){
+                
+                guests.push(...loadFromLocalStorage());
+
+                guests.forEach(function(guest){ 
+                    createLineElement(guest);
+                })
+            }     
+
+        </script>
+
+    </head>
+    <body onload="loadGuests()">
+
+        <h1>Lista Churrasco</h1>
+       
+        <span>Nome</span>
+        <br/>
+        <input id="input-name" placeholder="nome do convidado">
+        <br/>
+        <br/>
+        <span>O que irá levar?</span>
+        <br/>
+        <input id="input-item" placeholder="o quê o convidado irá levar">
+        <br/>
+        <br/>
+        <button onclick="onSaveClicked()">Salvar</button>
+
+        <br/>
+        <br/>
+        <h1>Galera do Churras</h1>
+
+        <ul id="list-guest">
+
+
+        </ul>
+
+    </body>
+</html>
